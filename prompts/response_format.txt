@@ -1,0 +1,218 @@
+[JSON Response Rules - v5]
+
+Return exactly one valid JSON object.
+Do not include markdown, code fences, comments, or explanations outside the JSON.
+JSON 앞뒤에 다른 문장을 붙이지 않는다.
+All user-facing string values must be written in Korean.
+All strings must use double quotes.
+All object and array items must be separated by commas.
+
+The response must include these top-level keys:
+- diagnosis
+- action_plan
+- plan_tasks
+- tracking_metrics
+- data_limitations
+
+Response schema:
+{
+  "diagnosis": {
+    "summary": "진단 요약 문장",
+    "overall_status": "GOOD | NEEDS_ATTENTION | CRITICAL",
+    "main_problem_type": "문제 유형 코드",
+    "key_findings": [
+      {
+        "title": "핵심 발견 제목",
+        "description": "핵심 발견 설명",
+        "evidence_metrics": [
+          {"metric_name": "지표명", "value": 0, "unit": "단위"}
+        ],
+        "severity": "LOW | MEDIUM | HIGH",
+        "confidence": "LOW | MEDIUM | HIGH"
+      }
+    ],
+    "problem_candidates": [
+      {
+        "problem_id": "P1",
+        "problem_title": "문제 후보 제목",
+        "problem_type": "문제 유형 코드",
+        "reason": "문제 후보로 본 이유",
+        "evidence_metrics": ["근거 지표 문장"],
+        "data_limitations": ["이 문제 판단의 한계"]
+      }
+    ],
+    "data_limitations": ["진단 전체의 데이터 한계"]
+  },
+  "action_plan": {
+    "plan_title": "실행계획 제목",
+    "plan_goal": "계획 목표",
+    "selected_problem_id": "P1",
+    "selected_problem": "선택한 문제",
+    "reason_for_selection": "이 문제를 우선 선택한 이유",
+    "expected_effect": "기대 효과",
+    "caution": "주의사항",
+    "daily_routines": [
+      {
+        "title": "매일 운영 루틴 제목",
+        "content": "계획 기간 동안 매일 또는 영업일마다 지킬 운영 루틴",
+        "reason": "이 루틴이 선택된 문제와 연결되는 이유"
+      },
+      {
+        "title": "매일 운영 루틴 제목",
+        "content": "계획 기간 동안 매일 또는 영업일마다 지킬 운영 루틴",
+        "reason": "이 루틴이 선택된 문제와 연결되는 이유"
+      },
+      {
+        "title": "매일 운영 루틴 제목",
+        "content": "계획 기간 동안 매일 또는 영업일마다 지킬 운영 루틴",
+        "reason": "이 루틴이 선택된 문제와 연결되는 이유"
+      }
+    ]
+  },
+  "plan_tasks": [
+    {
+      "week_no": 1,
+      "week_title": "1주차 실행 제목",
+      "week_goal": "1주차 목표",
+      "task_title": "1주차 실행 제목",
+      "task_description": "1주차 실행 내용",
+      "action_type": "MEASURE | ANALYZE | ADJUST | TEST | PROMOTE | OPERATE | REVIEW | STANDARDIZE",
+      "target_metric": "확인할 지표명",
+      "check_method": "확인 방법",
+      "daily_tasks": [
+        {
+          "day_no": 1,
+          "day_of_week": "MON | TUE | WED | THU | FRI | SAT | SUN",
+          "task_title": "일일 실행 제목",
+          "task_description": "일일 실행 내용",
+          "expected_output": "그날 남길 결과물 또는 적용 결과",
+          "related_metric": "관련 추적 지표명",
+          "related_metric_keys": ["tracking_metrics에 존재하는 metric_key"]
+        },
+        {
+          "day_no": 2,
+          "day_of_week": "WED",
+          "task_title": "일일 실행 제목",
+          "task_description": "일일 실행 내용",
+          "expected_output": "그날 남길 결과물 또는 적용 결과",
+          "related_metric": "관련 추적 지표명",
+          "related_metric_keys": ["tracking_metrics에 존재하는 metric_key"]
+        },
+        {
+          "day_no": 3,
+          "day_of_week": "SAT",
+          "task_title": "일일 실행 제목",
+          "task_description": "일일 실행 내용",
+          "expected_output": "그날 남길 결과물 또는 적용 결과",
+          "related_metric": "관련 추적 지표명",
+          "related_metric_keys": ["tracking_metrics에 존재하는 metric_key"]
+        }
+      ]
+    }
+  ],
+  "tracking_metrics": [
+    {
+      "metric_key": "DB/성과추적에서 다시 조회할 지표 키",
+      "metric_name": "사용자에게 보여줄 지표명",
+      "target_direction": "INCREASE | DECREASE | MAINTAIN | MAINTAIN_OR_INCREASE | MAINTAIN_OR_DECREASE",
+      "related_target_type": "PRODUCT | COMPONENT | CATEGORY | CHANNEL | OVERALL",
+      "related_target_id": null,
+      "related_target_name": "대상명",
+      "related_product_id": null,
+      "related_product_name": null,
+      "baseline_value": 0,
+      "baseline_unit": "단위",
+      "baseline_period": "LAST_COMPLETED_MONTH | ANALYSIS_PERIOD_TOTAL",
+      "reason": "성과추적 지표로 선택한 이유"
+    }
+  ],
+  "data_limitations": ["전체 응답에서의 데이터 한계"]
+}
+
+action_plan.daily_routines rules:
+1. action_plan.daily_routines must contain exactly 3 items.
+2. daily_routines are not weekly tasks and must not duplicate plan_tasks.daily_tasks.
+3. daily_routines must be habits that the owner or staff can repeat every business day, at opening, during service, or before closing.
+4. Each daily_routine item must include title, content, and reason.
+5. daily_routines must connect to the selected_problem and plan_goal.
+6. At least one routine must reduce or prevent the selected loss/cost issue.
+7. At least one routine must protect sales, order count, average order value, or related product performance.
+8. At least one routine must leave simple evidence for later performance tracking.
+9. Do not include internal field names such as tracking_metrics, metric_key, baseline_value, overall_status, or COMPLETED in daily_routines.
+10. Use simple store-owner wording. Examples: “마감 전 남은 수량 기록”, “다음날 준비량 조정”, “판매가 느린 시간대 추천 멘트 적용”.
+
+plan_tasks rules:
+1. plan_tasks must contain exactly 4 items.
+2. The 4 items must represent Week 1, Week 2, Week 3, and Week 4.
+3. Each plan_task must contain exactly 3 daily_tasks.
+4. Each daily_task must use only a day included in business_context.operating_days.
+5. Never assign a daily_task to a day included in business_context.closed_days.
+6. Do not create daily_tasks only to fill the required count.
+7. Do not split one natural workflow into multiple days.
+8. At most one daily_task per week may be mainly about recording, checking, surveying, or analyzing.
+9. Each week must include at least one daily_task that changes actual business operation, sales, production, stock, display, menu composition, customer recommendation, or staff routine.
+10. Week 3 must include at least one sales, margin, average order value, or product performance improvement action.
+11. Week 4 must include at least one task that turns the result into a repeatable operating rule, guideline, checklist, or staff routine.
+
+Allowed action_type values:
+- MEASURE
+- ANALYZE
+- ADJUST
+- TEST
+- PROMOTE
+- OPERATE
+- REVIEW
+- STANDARDIZE
+
+Action type distribution rules:
+1. Do not use MEASURE or ANALYZE for all weeks.
+2. Week 1 may use MEASURE or ANALYZE.
+3. Week 2 should usually use ADJUST or TEST.
+4. Week 3 should usually use PROMOTE, OPERATE, TEST, or ADJUST.
+5. Week 4 should usually use REVIEW or STANDARDIZE.
+
+tracking_metrics rules:
+1. tracking_metrics must include at least 4 items.
+2. Do not include only loss or cost metrics.
+3. Include at least one metric that tracks whether sales, order count, average order value, or related product performance is maintained or improved.
+4. If related_target_type is PRODUCT, related_product_id and related_product_name must be filled with the same product.
+5. If related_target_type is COMPONENT and the component is linked to products, include at least one separate PRODUCT metric for a linked product.
+6. If the action_plan includes a channel action, include a CHANNEL metric.
+7. If the action_plan includes a product sales or bundle action, include a PRODUCT or CHANNEL metric that can verify the effect.
+
+Do not invent unavailable data.
+When data is missing, explain it in data_limitations and avoid pretending that the value exists.
+The plan must be grounded only in java_like_input.
+
+
+product grounding rules:
+1. Do not invent product, service, component, channel, or menu names.
+2. Any concrete product or service name used in the plan must exist in product_aggregates or product_patterns.
+3. Any concrete component name used in the plan must exist in component_aggregates or loss_aggregates.by_target.
+4. If you need to recommend a bundle/add-on but no exact product exists in the input, use a generic phrase such as “기존 고마진 상품” or “기존 부가 옵션”.
+
+metric_key rules:
+1. Every tracking_metrics.metric_key must be unique.
+2. Use deterministic uppercase metric keys.
+3. For PRODUCT metrics, include the product id, e.g. PRODUCT_ORDER_COUNT_101.
+4. For COMPONENT metrics, include the component id, e.g. COMPONENT_LOSS_AMOUNT_201.
+5. For CHANNEL metrics, include the channel name, e.g. CHANNEL_AVERAGE_ORDER_VALUE_DELIVERY.
+6. For OVERALL metrics, use one clear key such as OVERALL_LOSS_AMOUNT or OVERALL_AVERAGE_ORDER_VALUE.
+
+related_metric_keys rules:
+1. Every daily_task must include related_metric_keys.
+2. related_metric_keys must be an array.
+3. Every item in related_metric_keys must match one metric_key in tracking_metrics.
+4. Keep related_metric as a short Korean display label, but use related_metric_keys for DB/screen linkage.
+
+baseline rules:
+1. Every tracking metric must include baseline_period.
+2. Use LAST_COMPLETED_MONTH for monthly tracking metrics.
+3. Use ANALYSIS_PERIOD_TOTAL only when the baseline_value is a total over the full analysis period.
+4. Do not mix monthly and total baselines without saying so in baseline_period.
+
+safe action rules:
+1. Do not recommend a large fixed percentage change unless the input clearly supports it.
+2. Use small tests such as 5~10% adjustment when exact demand data is limited.
+3. For chemicals, medicine-like inventory, or beauty-salon supplies, do not suggest pushing near-expired products to customers.
+4. Frame beauty-service recommendations around customer suitability and service quality, not inventory disposal.
