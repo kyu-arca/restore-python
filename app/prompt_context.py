@@ -15,6 +15,10 @@ CATEGORY_TO_PROMPT_CONTEXT = {
         "industry_group": "FOOD",
         "business_type": "RESTAURANT",
     },
+    "KOREAN_RESTAURANT": {
+        "industry_group": "FOOD",
+        "business_type": "RESTAURANT",
+    },
 
     # 소매/상품판매
     "FLOWER_SHOP": {
@@ -24,6 +28,10 @@ CATEGORY_TO_PROMPT_CONTEXT = {
 
     # 미용/개인서비스
     "HAIR_SALON": {
+        "industry_group": "BEAUTY",
+        "business_type": "BEAUTY_SALON",
+    },
+    "BEAUTY_SALON": {
         "industry_group": "BEAUTY",
         "business_type": "BEAUTY_SALON",
     },

@@ -97,6 +97,12 @@ def normalize_llm_response(raw_response: dict, user_data: dict | None = None) ->
     components = user_data.get("component_aggregates") or []
     component_by_id = {c.get("component_id"): c for c in components if c.get("component_id") is not None}
     component_names = {c.get("component_name") for c in components if c.get("component_name")}
+    loss_targets = (user_data.get("loss_aggregates") or {}).get("by_target") or []
+    component_loss_target_by_name = {
+        item.get("target_name"): item
+        for item in loss_targets
+        if item.get("target_type") == "COMPONENT" and item.get("target_name")
+    }
 
     analysis_period = (user_data.get("analysis_period") or {}).get("period_type") or "ANALYSIS_PERIOD_TOTAL"
 
@@ -126,9 +132,20 @@ def normalize_llm_response(raw_response: dict, user_data: dict | None = None) ->
             has_sales_or_product_metric = True
 
         if target_type == "COMPONENT":
-            if metric.get("related_target_id") is not None and metric.get("related_target_id") not in component_by_id:
+            target_name = metric.get("related_target_name")
+            target_id = metric.get("related_target_id")
+
+            if target_name and target_name not in component_names:
+                loss_target = component_loss_target_by_name.get(target_name)
+                if loss_target and loss_target.get("target_id") in component_by_id:
+                    target_id = loss_target.get("target_id")
+                    metric["related_target_id"] = target_id
+                    metric["related_target_name"] = component_by_id[target_id].get("component_name")
+                    target_name = metric.get("related_target_name")
+
+            if target_id is not None and target_id not in component_by_id:
                 raise ValueError(f"COMPONENT tracking_metric의 related_target_id가 입력 구성품 목록에 없습니다: {metric.get('related_target_id')}")
-            if metric.get("related_target_name") and metric.get("related_target_name") not in component_names:
+            if target_name and target_name not in component_names:
                 raise ValueError(f"COMPONENT tracking_metric의 related_target_name이 입력 구성품 목록에 없습니다: {metric.get('related_target_name')}")
 
         if target_type == "CHANNEL":

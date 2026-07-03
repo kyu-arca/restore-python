@@ -1,0 +1,414 @@
+{
+  "diagnosis": {
+    "summary": "최근 3개월간 전체 손실이 증가하는 추세이며, 특히 크로플과 치즈케이크 등 디저트 상품 폐기 손실이 가장 큰 비중을 차지하고 있습니다. 또한, 배달 채널의 평균 객단가가 매장보다 낮아 디저트 폐기 감소와 함께 객단가 개선을 통한 수익성 확보가 필요합니다.",
+    "overall_status": "NEEDS_ATTENTION",
+    "main_problem_type": "LOSS_MANAGEMENT",
+    "key_findings": [
+      {
+        "title": "디저트 상품 폐기 손실 증가",
+        "description": "크로플과 치즈케이크 폐기 손실이 전체 손실의 78.9%를 차지하며, 손실 금액이 지속적으로 증가하고 있습니다.",
+        "evidence_metrics": [
+          {
+            "metric_name": "크로플 폐기 손실",
+            "value": 145600,
+            "unit": "원"
+          },
+          {
+            "metric_name": "치즈케이크 폐기 손실",
+            "value": 35200,
+            "unit": "원"
+          },
+          {
+            "metric_name": "총 손실 금액 추이 (4월→6월)",
+            "value": 65400,
+            "unit": "원"
+          }
+        ],
+        "severity": "HIGH",
+        "confidence": "HIGH"
+      },
+      {
+        "title": "바닐라라떼 재고 손실 발생",
+        "description": "바닐라라떼에서 48,300원의 재고 손실이 발생하여 전체 손실의 21.1%를 차지하고 있습니다.",
+        "evidence_metrics": [
+          {
+            "metric_name": "바닐라라떼 재고 손실",
+            "value": 48300,
+            "unit": "원"
+          },
+          {
+            "metric_name": "바닐라라떼 손실 수량",
+            "value": 21,
+            "unit": "개"
+          }
+        ],
+        "severity": "MEDIUM",
+        "confidence": "HIGH"
+      },
+      {
+        "title": "배달 채널 낮은 평균 객단가",
+        "description": "배달 채널의 평균 객단가가 매장(POS) 채널보다 낮아 객단가 개선 기회가 있습니다.",
+        "evidence_metrics": [
+          {
+            "metric_name": "배달 채널 평균 객단가",
+            "value": 5590,
+            "unit": "원"
+          },
+          {
+            "metric_name": "POS 채널 평균 객단가",
+            "value": 5709,
+            "unit": "원"
+          }
+        ],
+        "severity": "LOW",
+        "confidence": "MEDIUM"
+      }
+    ],
+    "problem_candidates": [
+      {
+        "problem_id": "P1",
+        "problem_title": "높은 디저트 폐기 손실과 낮은 객단가 개선 기회",
+        "problem_type": "LOSS_MANAGEMENT",
+        "reason": "크로플과 치즈케이크 폐기 손실이 전체 손실의 대부분을 차지하며 증가 추세입니다. 배달 채널 객단가도 낮아 디저트 폐기 감소와 함께 객단가 개선을 고려할 수 있습니다.",
+        "evidence_metrics": [
+          "크로플 폐기 손실: 145,600원 (전체 손실의 63.6%)",
+          "치즈케이크 폐기 손실: 35,200원 (전체 손실의 15.4%)",
+          "전체 손실 금액 추이: 4월 65,400원 → 6월 90,000원 (증가)",
+          "배달 채널 평균 객단가: 5,590원 (POS 채널 5,709원 대비 낮음)"
+        ],
+        "data_limitations": [
+          "시간대별 폐기 데이터가 없어 정확한 폐기 원인 분석에 한계가 있습니다."
+        ]
+      }
+    ],
+    "data_limitations": [
+      "현재 입력에는 시간대별 매출, 고객 리뷰, 날씨, 경쟁사 데이터가 포함되어 있지 않습니다.",
+      "상품 구성품 직접 연결 데이터는 LLM 입력에 포함되지 않아 재료 손실의 상세 원인 분석에 한계가 있습니다.",
+      "상권 분석 데이터는 이번 진단 입력에 포함되지 않았습니다."
+    ]
+  },
+  "action_plan": {
+    "plan_title": "디저트 폐기 손실 줄이고 객단가 높여 수익성 개선하기",
+    "plan_goal": "크로플 및 치즈케이크 폐기 손실을 줄이고, 디저트 판매를 유지하며 객단가를 높여 수익성을 개선합니다.",
+    "selected_problem_id": "P1",
+    "selected_problem": "높은 디저트 폐기 손실과 낮은 객단가 개선 기회",
+    "reason_for_selection": "크로플과 치즈케이크 폐기 손실이 전체 손실의 가장 큰 부분을 차지하며 지속적으로 증가하고 있어, 이를 줄이는 것이 수익성 개선에 가장 직접적인 영향을 줄 것으로 판단했습니다. 또한, 배달 채널의 낮은 객단가를 개선하여 추가 수익을 창출할 기회가 있습니다.",
+    "expected_effect": "디저트 폐기 손실을 최소화하여 원가 부담을 줄이고, 세트 메뉴 및 고마진 음료 추천을 통해 객단가를 높여 전체 매출과 이익을 증대시킬 수 있습니다. 바닐라라떼 재고 손실도 함께 관리하여 전반적인 손실을 줄일 수 있습니다.",
+    "caution": "디저트 준비량을 줄일 때 판매 기회 손실이 발생하지 않도록 판매량 추이를 면밀히 관찰해야 합니다. 객단가 개선을 위한 추천 시 고객에게 부담을 주지 않도록 자연스러운 접근이 중요합니다.",
+    "daily_routines": [
+      {
+        "title": "마감 전 디저트 재고 및 폐기 수량 기록",
+        "content": "매일 마감 시 크로플, 치즈케이크 등 디저트의 남은 수량과 폐기 수량을 기록하여 다음 날 준비량 조절의 근거로 활용합니다.",
+        "reason": "폐기 현황을 정확히 파악하여 불필요한 손실을 줄이고, 데이터 기반의 준비량 조절 습관을 만듭니다."
+      },
+      {
+        "title": "다음 영업일 디저트 준비량 조정",
+        "content": "전날 판매량과 폐기량을 고려하여 크로플, 치즈케이크의 다음 영업일 준비량을 5~10% 범위에서 조절합니다.",
+        "reason": "과도한 준비로 인한 폐기를 줄이고, 판매량에 맞춰 효율적인 재고 관리를 할 수 있습니다."
+      },
+      {
+        "title": "세트 메뉴 및 고마진 음료 추천",
+        "content": "판매가 느린 시간대나 배달 주문 시, 크로플 아메리카노 세트 등 세트 메뉴나 아메리카노 같은 고마진 음료를 먼저 추천하여 객단가를 높입니다.",
+        "reason": "폐기 감소와 함께 판매 기회를 놓치지 않고, 고객 만족도를 높이며 수익성을 개선합니다."
+      }
+    ]
+  },
+  "plan_tasks": [
+    {
+      "week_no": 1,
+      "week_title": "디저트 폐기 현황 및 판매 패턴 파악",
+      "week_goal": "크로플과 치즈케이크의 요일별, 시간대별 폐기 및 판매 현황을 정확히 파악하여 문제의 원인을 분석합니다.",
+      "task_title": "디저트 폐기 및 판매 현황 기록",
+      "task_description": "크로플, 치즈케이크의 요일별 판매량, 폐기량, 재고량을 기록하고, 바닐라라떼 재고 손실 발생 시 원인을 파적합니다.",
+      "action_type": "MEASURE",
+      "target_metric": "디저트 폐기 수량 및 손실 금액",
+      "check_method": "일일 장부 또는 POS 데이터 기록",
+      "daily_tasks": [
+        {
+          "day_no": 1,
+          "day_of_week": "MON",
+          "task_title": "크로플/치즈케이크 폐기 및 판매량 기록",
+          "task_description": "크로플과 치즈케이크의 전날 판매량, 폐기량, 마감 재고량을 기록하고, 주간 평균 판매량을 계산합니다.",
+          "expected_output": "요일별 디저트 판매/폐기/재고 기록",
+          "related_metric": "크로플 폐기 수량, 치즈케이크 폐기 수량",
+          "related_metric_keys": [
+            "PRODUCT_DISPOSAL_QUANTITY_10005",
+            "PRODUCT_DISPOSAL_QUANTITY_10006",
+            "PRODUCT_SALES_QUANTITY_10005",
+            "PRODUCT_SALES_QUANTITY_10006"
+          ]
+        },
+        {
+          "day_no": 2,
+          "day_of_week": "WED",
+          "task_title": "디저트 폐기 집중 요일/시간대 파악",
+          "task_description": "지난 1주일간 기록된 크로플, 치즈케이크 폐기 데이터를 바탕으로 폐기가 가장 많이 발생하는 요일과 시간대를 파악합니다.",
+          "expected_output": "디저트 폐기 집중 요일 및 시간대 목록",
+          "related_metric": "크로플 폐기 수량, 치즈케이크 폐기 수량",
+          "related_metric_keys": [
+            "PRODUCT_DISPOSAL_QUANTITY_10005",
+            "PRODUCT_DISPOSAL_QUANTITY_10006"
+          ]
+        },
+        {
+          "day_no": 3,
+          "day_of_week": "FRI",
+          "task_title": "바닐라라떼 재고 손실 원인 기록",
+          "task_description": "바닐라라떼 재고 손실이 발생한 경우, 손실 원인(제조 실패, 유통기한 경과 등)과 수량을 상세히 기록합니다.",
+          "expected_output": "바닐라라떼 손실 원인 및 수량 기록",
+          "related_metric": "바닐라라떼 재고 손실 금액",
+          "related_metric_keys": [
+            "PRODUCT_LOSS_AMOUNT_10003",
+            "PRODUCT_LOSS_QUANTITY_10003"
+          ]
+        }
+      ]
+    },
+    {
+      "week_no": 2,
+      "week_title": "디저트 준비량 조정 및 폐기 감소 시범 적용",
+      "week_goal": "파악된 폐기 패턴을 바탕으로 크로플과 치즈케이크의 준비량을 조절하고, 폐기 감소 효과를 확인합니다.",
+      "task_title": "디저트 준비량 조정 및 마감 할인 적용",
+      "task_description": "폐기가 많았던 요일의 디저트 준비량을 줄이고, 마감 전 남은 디저트를 할인 판매하여 폐기를 줄입니다.",
+      "action_type": "ADJUST",
+      "target_metric": "디저트 폐기 수량",
+      "check_method": "조정 후 폐기 수량 및 판매량 비교",
+      "daily_tasks": [
+        {
+          "day_no": 1,
+          "day_of_week": "MON",
+          "task_title": "디저트 준비량 5~10% 감축 적용",
+          "task_description": "폐기가 많았던 요일의 크로플, 치즈케이크 준비량을 지난주 평균 판매량 대비 5~10% 줄여 적용합니다.",
+          "expected_output": "조정된 디저트 준비량 적용",
+          "related_metric": "크로플 폐기 수량, 치즈케이크 폐기 수량",
+          "related_metric_keys": [
+            "PRODUCT_DISPOSAL_QUANTITY_10005",
+            "PRODUCT_DISPOSAL_QUANTITY_10006",
+            "PRODUCT_SALES_QUANTITY_10005",
+            "PRODUCT_SALES_QUANTITY_10006"
+          ]
+        },
+        {
+          "day_no": 2,
+          "day_of_week": "WED",
+          "task_title": "바닐라라떼 재료 준비량 점검 및 조절",
+          "task_description": "바닐라라떼 재고 손실이 발생한 경우, 해당 요일의 우유 준비량 또는 시럽 사용량을 점검하고 필요시 소량 조절합니다.",
+          "expected_output": "바닐라라떼 재료 준비량 점검 결과",
+          "related_metric": "바닐라라떼 재고 손실 금액",
+          "related_metric_keys": [
+            "PRODUCT_LOSS_AMOUNT_10003",
+            "PRODUCT_LOSS_QUANTITY_10003"
+          ]
+        },
+        {
+          "day_no": 3,
+          "day_of_week": "FRI",
+          "task_title": "마감 전 디저트 할인 판매 시범 적용",
+          "task_description": "마감 2시간 전 남은 크로플, 치즈케이크를 '오늘의 할인 디저트'로 표시하여 판매를 촉진합니다.",
+          "expected_output": "마감 할인 적용 후 판매/폐기 수량",
+          "related_metric": "크로플 폐기 수량, 치즈케이크 폐기 수량",
+          "related_metric_keys": [
+            "PRODUCT_DISPOSAL_QUANTITY_10005",
+            "PRODUCT_DISPOSAL_QUANTITY_10006",
+            "PRODUCT_SALES_QUANTITY_10005",
+            "PRODUCT_SALES_QUANTITY_10006"
+          ]
+        }
+      ]
+    },
+    {
+      "week_no": 3,
+      "week_title": "디저트 판매 촉진 및 객단가 개선",
+      "week_goal": "폐기 감소와 함께 디저트 판매를 유지하고, 세트 메뉴 및 고마진 음료 추천을 통해 객단가를 개선합니다.",
+      "task_title": "세트 메뉴 노출 강화 및 고마진 음료 추천",
+      "task_description": "배달 앱에서 세트 메뉴 노출을 늘리고, 매장에서는 고마진 음료를 추천하여 객단가를 높이는 판매 전략을 적용합니다.",
+      "action_type": "PROMOTE",
+      "target_metric": "배달 채널 평균 객단가, 전체 평균 객단가",
+      "check_method": "세트 메뉴 판매량 및 객단가 변화 확인",
+      "daily_tasks": [
+        {
+          "day_no": 1,
+          "day_of_week": "MON",
+          "task_title": "배달 앱 세트 메뉴 노출 강화",
+          "task_description": "배달 앱 메뉴 상단에 '크로플 아메리카노 세트'를 배치하고, 단품 주문 시 세트 메뉴 추천 팝업을 테스트합니다.",
+          "expected_output": "배달 앱 메뉴 구성 변경 및 팝업 적용",
+          "related_metric": "배달 채널 평균 객단가, 크로플 아메리카노 세트 주문 수",
+          "related_metric_keys": [
+            "CHANNEL_AVERAGE_ORDER_VALUE_DELIVERY",
+            "PRODUCT_ORDER_COUNT_10008",
+            "PRODUCT_SALES_AMOUNT_10008"
+          ]
+        },
+        {
+          "day_no": 2,
+          "day_of_week": "WED",
+          "task_title": "매장 내 고마진 음료 추천 멘트 적용",
+          "task_description": "매장 주문 시 디저트와 함께 아메리카노, 복숭아 아이스티 등 고마진 음료를 추천하는 멘트를 직원들에게 안내하고 적용합니다.",
+          "expected_output": "직원 추천 멘트 적용 및 고객 반응",
+          "related_metric": "전체 평균 객단가, 아메리카노 매출",
+          "related_metric_keys": [
+            "OVERALL_AVERAGE_ORDER_VALUE",
+            "PRODUCT_SALES_AMOUNT_10001",
+            "PRODUCT_SALES_AMOUNT_10004"
+          ]
+        },
+        {
+          "day_no": 3,
+          "day_of_week": "FRI",
+          "task_title": "디저트 주간 판매/폐기량 및 객단가 확인",
+          "task_description": "크로플, 치즈케이크의 주간 판매량과 폐기량을 확인하고, 폐기량이 줄면서 판매량은 유지되는지, 객단가는 개선되었는지 점검합니다.",
+          "expected_output": "주간 디저트 판매/폐기 및 객단가 변화 요약",
+          "related_metric": "크로플 폐기 수량, 치즈케이크 폐기 수량, 배달 채널 평균 객단가",
+          "related_metric_keys": [
+            "PRODUCT_DISPOSAL_QUANTITY_10005",
+            "PRODUCT_DISPOSAL_QUANTITY_10006",
+            "PRODUCT_SALES_QUANTITY_10005",
+            "PRODUCT_SALES_QUANTITY_10006",
+            "CHANNEL_AVERAGE_ORDER_VALUE_DELIVERY"
+          ]
+        }
+      ]
+    },
+    {
+      "week_no": 4,
+      "week_title": "최적화된 운영 규칙 수립 및 적용",
+      "week_goal": "3주간의 실행 결과를 바탕으로 크로플, 치즈케이크의 최적 준비량 및 판매 촉진 규칙을 수립하고, 바닐라라떼 손실 방지 가이드라인을 확정합니다.",
+      "task_title": "디저트 준비/판매 및 재료 관리 규칙 표준화",
+      "task_description": "지난 3주간의 데이터를 종합하여 디저트 준비량, 판매 촉진, 바닐라라떼 재료 관리 규칙을 표준화하고 직원들에게 공유합니다.",
+      "action_type": "STANDARDIZE",
+      "target_metric": "전체 손실 금액, 디저트 폐기 수량, 객단가",
+      "check_method": "수립된 규칙의 현장 적용 여부 및 효과 확인",
+      "daily_tasks": [
+        {
+          "day_no": 1,
+          "day_of_week": "MON",
+          "task_title": "요일별 디저트 표준 준비량 가이드라인 수립",
+          "task_description": "지난 3주간의 디저트 폐기 및 판매 데이터를 종합하여 요일별 크로플, 치즈케이크의 표준 준비량 가이드라인을 수립합니다.",
+          "expected_output": "요일별 디저트 표준 준비량 가이드라인",
+          "related_metric": "크로플 폐기 수량, 치즈케이크 폐기 수량",
+          "related_metric_keys": [
+            "PRODUCT_DISPOSAL_QUANTITY_10005",
+            "PRODUCT_DISPOSAL_QUANTITY_10006",
+            "PRODUCT_SALES_QUANTITY_10005",
+            "PRODUCT_SALES_QUANTITY_10006"
+          ]
+        },
+        {
+          "day_no": 2,
+          "day_of_week": "WED",
+          "task_title": "객단가 개선 판매 규칙 확정 및 공유",
+          "task_description": "배달 앱 세트 메뉴 노출 및 매장 내 고마진 음료 추천 멘트의 효과를 검토하고, 가장 효과적인 방법을 표준 판매 규칙으로 확정합니다.",
+          "expected_output": "객단가 개선 표준 판매 규칙",
+          "related_metric": "배달 채널 평균 객단가, 전체 평균 객단가",
+          "related_metric_keys": [
+            "CHANNEL_AVERAGE_ORDER_VALUE_DELIVERY",
+            "OVERALL_AVERAGE_ORDER_VALUE"
+          ]
+        },
+        {
+          "day_no": 3,
+          "day_of_week": "FRI",
+          "task_title": "바닐라라떼 재고 손실 방지 가이드라인 확정",
+          "task_description": "바닐라라떼 재고 손실 방지를 위한 재료 관리 및 제조 가이드라인을 확정하고, 직원들에게 공유하여 지속적으로 적용하도록 합니다.",
+          "expected_output": "바닐라라떼 재고 손실 방지 가이드라인",
+          "related_metric": "바닐라라떼 재고 손실 금액",
+          "related_metric_keys": [
+            "PRODUCT_LOSS_AMOUNT_10003",
+            "PRODUCT_LOSS_QUANTITY_10003"
+          ]
+        }
+      ]
+    }
+  ],
+  "tracking_metrics": [
+    {
+      "metric_key": "OVERALL_LOSS_AMOUNT",
+      "metric_name": "전체 손실 금액",
+      "target_direction": "DECREASE",
+      "related_target_type": "OVERALL",
+      "related_target_id": null,
+      "related_target_name": "전체",
+      "related_product_id": null,
+      "related_product_name": null,
+      "baseline_value": 229100.0,
+      "baseline_unit": "원",
+      "baseline_period": "ANALYSIS_PERIOD_TOTAL",
+      "reason": "가장 큰 문제인 전체 손실 금액의 감소 여부를 확인합니다."
+    },
+    {
+      "metric_key": "PRODUCT_DISPOSAL_QUANTITY_10005",
+      "metric_name": "크로플 폐기 수량",
+      "target_direction": "DECREASE",
+      "related_target_type": "PRODUCT",
+      "related_target_id": 10005,
+      "related_target_name": "크로플",
+      "related_product_id": 10005,
+      "related_product_name": "크로플",
+      "baseline_value": 52.0,
+      "baseline_unit": "개",
+      "baseline_period": "ANALYSIS_PERIOD_TOTAL",
+      "reason": "가장 폐기 손실이 큰 크로플의 폐기 수량 감소를 직접적으로 추적합니다."
+    },
+    {
+      "metric_key": "PRODUCT_DISPOSAL_QUANTITY_10006",
+      "metric_name": "치즈케이크 폐기 수량",
+      "target_direction": "DECREASE",
+      "related_target_type": "PRODUCT",
+      "related_target_id": 10006,
+      "related_target_name": "치즈케이크",
+      "related_product_id": 10006,
+      "related_product_name": "치즈케이크",
+      "baseline_value": 11.0,
+      "baseline_unit": "개",
+      "baseline_period": "ANALYSIS_PERIOD_TOTAL",
+      "reason": "두 번째로 폐기 손실이 큰 치즈케이크의 폐기 수량 감소를 추적합니다."
+    },
+    {
+      "metric_key": "PRODUCT_SALES_QUANTITY_10005",
+      "metric_name": "크로플 판매 수량",
+      "target_direction": "MAINTAIN_OR_INCREASE",
+      "related_target_type": "PRODUCT",
+      "related_target_id": 10005,
+      "related_target_name": "크로플",
+      "related_product_id": 10005,
+      "related_product_name": "크로플",
+      "baseline_value": 1581.0,
+      "baseline_unit": "개",
+      "baseline_period": "ANALYSIS_PERIOD_TOTAL",
+      "reason": "폐기 감소 노력으로 인해 크로플 판매량이 줄어들지 않는지 확인합니다."
+    },
+    {
+      "metric_key": "CHANNEL_AVERAGE_ORDER_VALUE_DELIVERY",
+      "metric_name": "배달 채널 평균 객단가",
+      "target_direction": "INCREASE",
+      "related_target_type": "CHANNEL",
+      "related_target_id": null,
+      "related_target_name": "DELIVERY",
+      "related_product_id": null,
+      "related_product_name": null,
+      "baseline_value": 5590.0,
+      "baseline_unit": "원",
+      "baseline_period": "ANALYSIS_PERIOD_TOTAL",
+      "reason": "배달 채널의 객단가 개선 노력의 성과를 확인합니다."
+    },
+    {
+      "metric_key": "PRODUCT_LOSS_AMOUNT_10003",
+      "metric_name": "바닐라라떼 재고 손실 금액",
+      "target_direction": "DECREASE",
+      "related_target_type": "PRODUCT",
+      "related_target_id": 10003,
+      "related_target_name": "바닐라라떼",
+      "related_product_id": 10003,
+      "related_product_name": "바닐라라떼",
+      "baseline_value": 48300.0,
+      "baseline_unit": "원",
+      "baseline_period": "ANALYSIS_PERIOD_TOTAL",
+      "reason": "바닐라라떼 재고 손실 감소 여부를 확인합니다."
+    }
+  ],
+  "data_limitations": [
+    "현재 입력에는 시간대별 매출, 고객 리뷰, 날씨, 경쟁사 데이터가 포함되어 있지 않습니다.",
+    "상품 구성품 직접 연결 데이터는 LLM 입력에 포함되지 않아 재료 손실의 상세 원인 분석에 한계가 있습니다.",
+    "상권 분석 데이터는 이번 진단 입력에 포함되지 않았습니다."
+  ]
+}

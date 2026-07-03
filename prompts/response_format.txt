@@ -216,3 +216,35 @@ safe action rules:
 2. Use small tests such as 5~10% adjustment when exact demand data is limited.
 3. For chemicals, medicine-like inventory, or beauty-salon supplies, do not suggest pushing near-expired products to customers.
 4. Frame beauty-service recommendations around customer suitability and service quality, not inventory disposal.
+
+[응답 길이 제한 - MVP 안정화]
+반드시 유효한 JSON 하나만 반환한다.
+각 문자열 필드는 아래 길이를 넘기지 않는다.
+- diagnosis.summary: 300자 이내
+- diagnosis.key_findings[].description: 120자 이내
+- diagnosis.problem_candidates[].reason: 120자 이내
+- diagnosis.problem_candidates[].evidence_metrics[]: 각 80자 이내
+- action_plan.reason_for_selection: 200자 이내
+- action_plan.expected_effect: 200자 이내
+- action_plan.caution: 150자 이내
+- action_plan.daily_routines[].content: 100자 이내
+- action_plan.daily_routines[].reason: 100자 이내
+- plan_tasks[].week_goal: 120자 이내
+- plan_tasks[].task_description: 160자 이내
+- plan_tasks[].check_method: 100자 이내
+- plan_tasks[].daily_tasks[].task_description: 100자 이내
+- plan_tasks[].daily_tasks[].expected_output: 70자 이내
+- tracking_metrics[].reason: 100자 이내
+- data_limitations[]: 각 100자 이내
+
+plan_tasks는 반드시 4개만 작성한다.
+각 plan_task의 daily_tasks는 반드시 3개만 작성한다.
+action_plan.daily_routines는 반드시 3개만 작성한다.
+tracking_metrics는 4~6개 사이로 작성한다.
+설명 문장을 길게 쓰지 말고, 화면에 바로 표시 가능한 짧은 문장으로 작성한다.
+JSON 밖에 설명, markdown, 코드블록을 절대 쓰지 않는다.
+
+COMPONENT TARGET NAMING RULE
+- metric_name may use a display phrase such as "디저트 폐기 금액" or "마감 빵 폐기 금액".
+- related_target_name must use component_aggregates[].component_name, not loss_aggregates.by_target.target_name.
+- If you reference loss_aggregates.by_target.target_name, copy the matching target_id and then use the component name from component_aggregates.

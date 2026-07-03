@@ -1,0 +1,62 @@
+{
+  "diagnosis": {
+    "summary": "최근 3개월간 총 매출은 증가했으나, 상품 폐기 및 재고 손실이 지속적으로 증가하여 수익성에 부정적인 영향을 미치고 있습니다. 특히 크로플과 바닐라라떼, 치즈케이크에서 손실이 두드러집니다.",
+    "overall_status": "NEEDS_ATTENTION",
+    "main_problem_type": "LOSS_MANAGEMENT",
+    "key_findings": [
+      {
+        "title": "총 손실액 증가",
+        "description": "최근 3개월간 총 손실액이 지속적으로 증가하여 수익성을 저해하고 있습니다.",
+        "evidence_metrics": [
+          {
+            "metric_name": "4월 총 손실액",
+            "value": 65400.0,
+            "unit": "원"
+          },
+          {
+            "metric_name": "5월 총 손실액",
+            "value": 73700.0,
+            "unit": "원"
+          },
+          {
+            "metric_name": "6월 총 손실액",
+            "value": 90000.0,
+            "unit": "원"
+          }
+        ],
+        "severity": "HIGH",
+        "confidence": "HIGH"
+      },
+      {
+        "title": "크로플 폐기량 및 폐기액 증가",
+        "description": "인기 디저트인 크로플의 폐기 수량과 금액이 매월 증가하고 있어 재고 관리에 문제가 있습니다.",
+        "evidence_metrics": [
+          {
+            "metric_name": "4월 크로플 폐기 수량",
+            "value": 15.0,
+            "unit": "개"
+          },
+          {
+            "metric_name": "6월 크로플 폐기 수량",
+            "value": 21.0,
+            "unit": "개"
+          },
+          {
+            "metric_name": "4월 크로플 폐기 금액",
+            "value": 42000.0,
+            "unit": "원"
+          },
+          {
+            "metric_name": "6월 크로플 폐기 금액",
+            "value": 58800.0,
+            "unit": "원"
+          }
+        ],
+        "severity": "HIGH",
+        "confidence": "HIGH"
+      },
+      {
+        "title": "바닐라라떼 재고 손실 증가",
+        "description": "바닐라라떼의 재고 손실 수량과 금액이 매월 증가하고 있어 원재료 관리 개선이 필요합니다.",
+        "evidence_metrics": [
+          {

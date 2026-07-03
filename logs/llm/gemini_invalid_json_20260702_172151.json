@@ -1,0 +1,55 @@
+{
+  "diagnosis": {
+    "summary": "최근 3개월간 매출은 증가 추세이나, 크로플, 치즈케이크 폐기 및 바닐라라떼 재고 손실이 지속적으로 증가하여 수익성에 부정적인 영향을 미치고 있습니다. 특히 마진율이 낮은 디저트류의 폐기 손실이 두드러집니다.",
+    "overall_status": "NEEDS_ATTENTION",
+    "main_problem_type": "LOSS_MANAGEMENT",
+    "key_findings": [
+      {
+        "title": "크로플 폐기 손실 증가",
+        "description": "크로플 폐기량이 4월 15개(42,000원)에서 6월 21개(58,800원)로 지속적으로 증가하여 가장 큰 폐기 손실을 기록하고 있습니다. 크로플은 마진율이 54.84%로 낮은 편에 속합니다.",
+        "evidence_metrics": [
+          {
+            "metric_name": "크로플 폐기 수량",
+            "value": 52,
+            "unit": "개"
+          },
+          {
+            "metric_name": "크로플 폐기 금액",
+            "value": 145600,
+            "unit": "원"
+          },
+          {
+            "metric_name": "크로플 마진율",
+            "value": 54.84,
+            "unit": "%"
+          }
+        ],
+        "severity": "HIGH",
+        "confidence": "HIGH"
+      },
+      {
+        "title": "치즈케이크 폐기 손실 증가",
+        "description": "치즈케이크 폐기량이 4월 3개(9,600원)에서 6월 4개(12,800원)로 증가 추세이며, 마진율이 52.94%로 전체 상품 중 가장 낮아 수익성 악화에 기여하고 있습니다.",
+        "evidence_metrics": [
+          {
+            "metric_name": "치즈케이크 폐기 수량",
+            "value": 11,
+            "unit": "개"
+          },
+          {
+            "metric_name": "치즈케이크 폐기 금액",
+            "value": 35200,
+            "unit": "원"
+          },
+          {
+            "metric_name": "치즈케이크 마진율",
+            "value": 52.94,
+            "unit": "%"
+          }
+        ],
+        "severity": "MEDIUM",
+        "confidence": "HIGH"
+      },
+      {
+        "title": "바닐라라떼 재고 손실 증가",
+        
