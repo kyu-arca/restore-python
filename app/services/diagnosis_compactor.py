@@ -86,6 +86,49 @@ def _sum_loss_quantity(row: dict[str, Any]) -> float:
     return quantity if quantity > 0 else 1
 
 
+def _is_named_loss_category(category_name: Any) -> bool:
+    text = str(category_name or "").strip()
+    return bool(text) and text not in {"미분류", "기타", "UNKNOWN", "None"}
+
+
+def _loss_target_identity(loss: dict[str, Any]) -> tuple[str, Any, str, Any, str | None]:
+    """
+    손실 row가 상품에 직접 연결되지 않은 경우에도 우유/생크림처럼
+    loss category 자체가 LLM의 COMPONENT 추적 대상이 될 수 있게 정규화한다.
+    """
+    product_id = _first(loss, "productId", "product_id")
+    product_name = _first(loss, "productName", "product_name", default=None)
+    category_id = _first(loss, "categoryId", "category_id")
+    category_name = _first(loss, "categoryName", "category_name", default="미분류")
+
+    if product_id is not None or product_name:
+        return "PRODUCT", product_id, product_name or "미확인 상품", category_id, category_name
+
+    if category_id is not None and _is_named_loss_category(category_name):
+        return "COMPONENT", category_id, category_name, category_id, category_name
+
+    return "CATEGORY", category_id, category_name or "미분류", category_id, category_name
+
+
+def _build_component_aggregates_from_loss_targets(loss_aggregates: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    component_rows = []
+    for row in loss_aggregates.get("by_target") or []:
+        if row.get("target_type") != "COMPONENT":
+            continue
+        component_rows.append({
+            "component_id": row.get("target_id"),
+            "component_name": row.get("target_name"),
+            "category_name": row.get("category_name") or row.get("target_name"),
+            "loss_amount": row.get("amount", 0),
+            "loss_quantity": row.get("quantity", 0),
+            "loss_share": row.get("share", 0),
+            "count": row.get("count", 0),
+            "source": "loss_category",
+            "usage_note": "상품 구성품 테이블이 없을 때 손실 카테고리를 구성품성 지표로 사용합니다.",
+        })
+    return _top_n(component_rows, "loss_amount", 10)
+
+
 def _sort_monthly(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(rows, key=lambda item: item.get("month") or "")
 
@@ -403,9 +446,12 @@ def _build_loss_aggregates(losses: list[dict[str, Any]]) -> dict[str, list[dict[
         "count": 0,
     })
     by_target = defaultdict(lambda: {
-        "target_type": "PRODUCT",
+        "target_type": "CATEGORY",
+        "target_id": None,
+        "target_name": "미분류",
         "product_id": None,
-        "product_name": "미확인 상품",
+        "product_name": None,
+        "category_id": None,
         "category_name": None,
         "amount": 0.0,
         "quantity": 0.0,
@@ -428,8 +474,9 @@ def _build_loss_aggregates(losses: list[dict[str, Any]]) -> dict[str, list[dict[
         month = _month_key(raw_date)
         category_id = _first(loss, "categoryId", "category_id")
         category_name = _first(loss, "categoryName", "category_name", default="미분류")
+        target_type, target_id, target_name, target_category_id, target_category_name = _loss_target_identity(loss)
         product_id = _first(loss, "productId", "product_id")
-        product_name = _first(loss, "productName", "product_name", default="미확인 상품")
+        product_name = _first(loss, "productName", "product_name", default=None)
 
         monthly[month]["loss_amount"] += amount
         monthly[month]["loss_quantity"] += quantity
@@ -442,10 +489,14 @@ def _build_loss_aggregates(losses: list[dict[str, Any]]) -> dict[str, list[dict[
         by_category[category_key]["quantity"] += quantity
         by_category[category_key]["count"] += 1
 
-        target_key = (product_id, product_name)
+        target_key = (target_type, target_id, target_name)
+        by_target[target_key]["target_type"] = target_type
+        by_target[target_key]["target_id"] = target_id
+        by_target[target_key]["target_name"] = target_name or "미분류"
         by_target[target_key]["product_id"] = product_id
-        by_target[target_key]["product_name"] = product_name or "미확인 상품"
-        by_target[target_key]["category_name"] = category_name
+        by_target[target_key]["product_name"] = product_name
+        by_target[target_key]["category_id"] = target_category_id
+        by_target[target_key]["category_name"] = target_category_name
         by_target[target_key]["amount"] += amount
         by_target[target_key]["quantity"] += quantity
         by_target[target_key]["count"] += 1
@@ -477,8 +528,11 @@ def _build_loss_aggregates(losses: list[dict[str, Any]]) -> dict[str, list[dict[
     for data in by_target.values():
         target_rows.append({
             "target_type": data["target_type"],
+            "target_id": data["target_id"],
+            "target_name": data["target_name"],
             "product_id": data["product_id"],
             "product_name": data["product_name"],
+            "category_id": data["category_id"],
             "category_name": data["category_name"],
             "amount": _int_money(data["amount"]),
             "quantity": _round_number(data["quantity"], 1),
@@ -688,6 +742,7 @@ def compact_diagnosis_input(
     expense_aggregates = _build_expense_aggregates(expenses)
     loss_aggregates = _build_loss_aggregates(losses)
     product_aggregates = _build_product_aggregates(products, sales, losses)
+    component_aggregates = _build_component_aggregates_from_loss_targets(loss_aggregates)
     product_patterns = _build_product_patterns(product_aggregates)
 
     return {
@@ -695,7 +750,7 @@ def compact_diagnosis_input(
         "expense_aggregates": expense_aggregates,
         "loss_aggregates": loss_aggregates,
         "product_aggregates": product_aggregates,
-        "component_aggregates": [],
+        "component_aggregates": component_aggregates,
         "product_patterns": product_patterns,
         "market_context": {
             "has_market_analysis": False,
@@ -708,19 +763,19 @@ def compact_diagnosis_input(
             "expense_row_count": len(expenses),
             "loss_row_count": len(losses),
             "product_count": len(products),
-            "component_count": 0,
+            "component_count": len(component_aggregates),
             "linked_product_component_count": 0,
             "has_product_cost": any(
                 safe_number(_first(product, "cost", default=0)) > 0
                 for product in products
             ),
-            "has_component_data": False,
+            "has_component_data": bool(component_aggregates),
             "has_market_data": False,
             "raw_ledger_row_count": len(sales) + len(expenses) + len(losses),
             "raw_row_count_note": "원본 장부 row는 Python에서 월별/요일별/채널별/상품별 요약으로 압축해 LLM에 전달했습니다.",
             "limitations": [
                 "현재 입력에는 시간대별 매출, 고객 리뷰, 날씨, 경쟁사 데이터가 포함되어 있지 않습니다.",
-                "상품 구성품 직접 연결 데이터는 LLM 입력에 포함되지 않아 component_aggregates는 비워 두었습니다.",
+                "상품 구성품 직접 연결 데이터는 없지만, 상품과 연결되지 않은 손실 카테고리는 구성품성 손실 지표로 정리했습니다.",
                 "상권 분석 데이터는 이번 진단 입력에 포함되지 않았습니다.",
             ],
         },
