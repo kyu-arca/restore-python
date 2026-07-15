@@ -1,0 +1,15 @@
+{
+  "promptVersion": "performance-v1",
+  "aiJudgement": "IMPROVED | IMPROVED_WITH_CAUTION | MIXED | NEEDS_ADJUSTMENT | INSUFFICIENT_DATA",
+  "aiSummary": "전체 결과 요약",
+  "improvementFactors": ["관찰된 개선 근거"],
+  "riskFactors": ["주의할 점 또는 데이터 한계"],
+  "metricInsights": [
+    {
+      "metricKey": "입력에 존재하는 metricKey",
+      "summary": "해당 지표 해석",
+      "evidence": ["입력에 존재하는 기간과 표시값 근거"],
+      "caution": "주의점 또는 null"
+    }
+  ]
+}

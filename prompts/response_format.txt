@@ -112,7 +112,7 @@ Response schema:
   ],
   "tracking_metrics": [
     {
-      "metric_key": "DB/성과추적에서 다시 조회할 지표 키",
+      "metric_key": "DB/성과 확인에서 다시 조회할 지표 키",
       "metric_name": "사용자에게 보여줄 지표명",
       "target_direction": "INCREASE | DECREASE | MAINTAIN | MAINTAIN_OR_INCREASE | MAINTAIN_OR_DECREASE",
       "related_target_type": "PRODUCT | COMPONENT | CATEGORY | CHANNEL | OVERALL",
@@ -123,7 +123,7 @@ Response schema:
       "baseline_value": 0,
       "baseline_unit": "단위",
       "baseline_period": "LAST_COMPLETED_MONTH | ANALYSIS_PERIOD_TOTAL",
-      "reason": "성과추적 지표로 선택한 이유"
+      "reason": "성과 확인 지표로 선택한 이유"
     }
   ],
   "data_limitations": ["전체 응답에서의 데이터 한계"]

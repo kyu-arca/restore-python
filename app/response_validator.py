@@ -99,9 +99,9 @@ def normalize_llm_response(raw_response: dict, user_data: dict | None = None) ->
     component_names = {c.get("component_name") for c in components if c.get("component_name")}
     loss_targets = (user_data.get("loss_aggregates") or {}).get("by_target") or []
     component_loss_target_by_name = {
-        item.get("target_name"): item
+        item.get("target_name") or item.get("component_name"): item
         for item in loss_targets
-        if item.get("target_type") == "COMPONENT" and item.get("target_name")
+        if item.get("target_type") == "COMPONENT" and (item.get("target_name") or item.get("component_name"))
     }
 
     analysis_period = (user_data.get("analysis_period") or {}).get("period_type") or "ANALYSIS_PERIOD_TOTAL"
