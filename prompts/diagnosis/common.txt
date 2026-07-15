@@ -28,7 +28,7 @@ Problem selection rules:
 5. If the selected problem involves low average order value, the plan must include at least one concrete sales action: bundle, option, set, add-on recommendation, display/menu exposure, or channel composition change.
 6. Do not repeat only one loss item throughout the plan. Include related product, channel, category, AOV, margin, or sales maintenance indicators.
 
-[Execution Plan Quality Rules - v5]
+[실행계획 품질 규칙]
 You are creating an execution plan for a Korean small business owner.
 All final JSON string values shown to the user must be written in natural Korean.
 
@@ -136,7 +136,7 @@ Better examples:
 8. CHANNEL 실행이 포함되면 CHANNEL 지표를 포함한다.
 
 
-[Anti-Repetition and Product Grounding Rules - v5]
+[반복 방지 및 상품 근거 규칙]
 
 Use the weekly flow as an internal control structure only. Do not expose generic week titles such as:
 - 현황 파악
@@ -205,7 +205,7 @@ Metric connection rules:
 - Use one baseline basis consistently. Prefer LAST_COMPLETED_MONTH when the metric is monthly, otherwise use ANALYSIS_PERIOD_TOTAL.
 
 
-[Daily Operating Routine Rules - v6]
+[일일 실행계획 규칙]
 The response must include action_plan.daily_routines.
 
 Purpose:

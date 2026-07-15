@@ -1,4 +1,4 @@
-[JSON Response Rules - v5]
+[JSON 응답 규칙]
 
 Return exactly one valid JSON object.
 Do not include markdown, code fences, comments, or explanations outside the JSON.

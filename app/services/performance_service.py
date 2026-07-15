@@ -9,7 +9,6 @@ from app.clients.gemini_client import (
     get_gemini_client,
     get_gemini_model,
     parse_llm_json,
-    save_llm_raw_text,
 )
 from app.schemas import PythonPerformanceRequest, PythonPerformanceResponse
 
@@ -26,12 +25,12 @@ def _read_prompt(filename: str) -> str:
 
 def _build_prompt(request: PythonPerformanceRequest) -> str:
     sections = [
-        ("[성과 확인 해석 지침]", _read_prompt("performance_prompt.txt")),
+        ("[성과 확인 해석 지침]", _read_prompt("performance/instructions.txt")),
         (
             "[백엔드 계산 데이터]",
             json.dumps(request.model_dump(mode="json"), ensure_ascii=False, indent=2),
         ),
-        ("[응답 형식]", _read_prompt("performance_response_format.txt")),
+        ("[응답 형식]", _read_prompt("performance/response_format.txt")),
     ]
     return "\n\n".join(f"{title}\n{content}" for title, content in sections)
 
@@ -63,7 +62,6 @@ def analyze_performance_service(request: PythonPerformanceRequest):
         )
 
         raw_text = response.text or ""
-        save_llm_raw_text(raw_text, "gemini_performance_raw")
         parsed = parse_llm_json(raw_text)
         validated = PythonPerformanceResponse.model_validate(parsed)
 
