@@ -153,6 +153,7 @@ PROFILE_CONFIGS: dict[str, PromptProfileConfig] = {
 
 CATEGORY_ALIASES = {
     "HAIR_SALON": "BEAUTY_SALON",
+    "CHICKEN": "CHICKEN_PIZZA",
 }
 
 

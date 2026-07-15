@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from app.schemas import PythonPerformanceRequest, PythonPerformanceResponse
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 PROMPT_DIR = BASE_DIR / "prompts"
+logger = logging.getLogger(__name__)
 
 
 def _read_prompt(filename: str) -> str:
@@ -38,13 +40,13 @@ def _build_prompt(request: PythonPerformanceRequest) -> str:
 def analyze_performance_service(request: PythonPerformanceRequest):
     llm_mode = os.getenv(
         "PERFORMANCE_LLM_MODE",
-        os.getenv("DIAGNOSIS_LLM_MODE", "mock"),
-    ).lower()
+        os.getenv("DIAGNOSIS_LLM_MODE", "gemini"),
+    ).strip().lower()
 
     if llm_mode != "gemini":
         raise HTTPException(
-            status_code=500,
-            detail="PERFORMANCE_LLM_MODE must be gemini for real performance analysis.",
+            status_code=503,
+            detail="성과 확인 AI 서비스를 사용할 수 없습니다. Python 서버 설정을 확인해 주세요.",
         )
 
     try:
@@ -84,11 +86,11 @@ def analyze_performance_service(request: PythonPerformanceRequest):
     except HTTPException:
         raise
     except Exception as error:
-        print("===== Gemini performance analysis failed =====")
-        print(type(error))
-        print(repr(error))
-        print("==============================================")
+        logger.exception(
+            "Performance analysis failed. performance_tracking_id=%s",
+            request.performanceTrackingId,
+        )
         raise HTTPException(
             status_code=500,
-            detail=f"Gemini performance analysis failed: {type(error).__name__}: {error}",
-        )
+            detail="성과 확인 분석에 실패했습니다.",
+        ) from error
