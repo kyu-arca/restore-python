@@ -35,3 +35,30 @@ class PythonDiagnosisRequest(BaseModel):
 class GeminiTestResponse(BaseModel):
     status: str
     message: str
+
+class PythonPerformanceRequest(BaseModel):
+    performanceTrackingId: int
+    business: dict[str, Any]
+    plan: dict[str, Any]
+    periodComparison: dict[str, Any]
+    taskExecution: dict[str, Any]
+    financialSummary: dict[str, Any]
+    metricResults: list[dict[str, Any]] = Field(default_factory=list)
+    chartJson: dict[str, Any] = Field(default_factory=dict)
+    dataLimitations: list[str] = Field(default_factory=list)
+
+
+class PerformanceMetricInsight(BaseModel):
+    metricKey: str
+    summary: str
+    evidence: list[str] = Field(default_factory=list)
+    caution: str | None = None
+
+
+class PythonPerformanceResponse(BaseModel):
+    promptVersion: str = "performance-v1"
+    aiJudgement: str
+    aiSummary: str
+    improvementFactors: list[str] = Field(default_factory=list)
+    riskFactors: list[str] = Field(default_factory=list)
+    metricInsights: list[PerformanceMetricInsight] = Field(default_factory=list)
