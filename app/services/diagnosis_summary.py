@@ -11,7 +11,14 @@ def safe_number(value):
         return 0
 
 
+def _as_dict(row):
+    if hasattr(row, "model_dump"):
+        return row.model_dump(mode="json")
+    return row
+
+
 def _first(row, *keys, default=None):
+    row = _as_dict(row)
     for key in keys:
         if key in row and row.get(key) is not None:
             return row.get(key)
@@ -156,13 +163,14 @@ def summarize_sales_by_month(sales):
 
 
 def sum_amount(rows):
-    return sum(safe_number(row.get("amount")) for row in rows)
+    return sum(safe_number(_as_dict(row).get("amount")) for row in rows)
 
 
 def summarize_by_month(rows, date_field):
     result = {}
 
     for row in rows:
+        row = _as_dict(row)
         raw_date = row.get(date_field)
         month_key = _month_key(raw_date)
 
@@ -230,5 +238,5 @@ def summarize_request(request: PythonDiagnosisRequest):
         "salesTrend": detect_trend(sales_monthly),
         "expenseTrend": detect_trend(expenses_monthly),
         "lossTrend": detect_trend(losses_monthly),
-        "products": request.products,
+        "products": [item.model_dump(mode="json") for item in request.products],
     }

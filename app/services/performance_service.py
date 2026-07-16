@@ -1,6 +1,5 @@
 import json
 import logging
-import os
 from pathlib import Path
 
 from fastapi import HTTPException
@@ -12,10 +11,11 @@ from app.clients.gemini_client import (
     parse_llm_json,
 )
 from app.schemas import PythonPerformanceRequest, PythonPerformanceResponse
+from app.settings import LlmConfigurationError, validate_gemini_settings
 
+logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).resolve().parents[2]
 PROMPT_DIR = BASE_DIR / "prompts"
-logger = logging.getLogger(__name__)
 
 
 def _read_prompt(filename: str) -> str:
@@ -38,20 +38,20 @@ def _build_prompt(request: PythonPerformanceRequest) -> str:
 
 
 def analyze_performance_service(request: PythonPerformanceRequest):
-    llm_mode = os.getenv(
-        "PERFORMANCE_LLM_MODE",
-        os.getenv("DIAGNOSIS_LLM_MODE", "gemini"),
-    ).strip().lower()
+    try:
+        validate_gemini_settings("performance")
+    except LlmConfigurationError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
 
-    if llm_mode != "gemini":
-        raise HTTPException(
-            status_code=503,
-            detail="성과 확인 AI 서비스를 사용할 수 없습니다. Python 서버 설정을 확인해 주세요.",
-        )
+    logger.info(
+        "Performance request received: performanceTrackingId=%s metrics=%s",
+        request.performanceTrackingId,
+        len(request.metricResults),
+    )
 
     try:
         prompt = _build_prompt(request)
-        client = get_gemini_client()
+        client = get_gemini_client("performance")
         response = client.models.generate_content(
             model=get_gemini_model(),
             contents=prompt,
@@ -82,15 +82,19 @@ def analyze_performance_service(request: PythonPerformanceRequest):
                 f"Gemini performance response contains unknown metric keys: {invalid_keys}"
             )
 
+        logger.info(
+            "Performance analysis completed: performanceTrackingId=%s",
+            request.performanceTrackingId,
+        )
         return validated.model_dump(mode="json")
     except HTTPException:
         raise
     except Exception as error:
         logger.exception(
-            "Performance analysis failed. performance_tracking_id=%s",
+            "Gemini performance analysis failed: performanceTrackingId=%s",
             request.performanceTrackingId,
         )
         raise HTTPException(
-            status_code=500,
-            detail="성과 확인 분석에 실패했습니다.",
+            status_code=502,
+            detail=f"Gemini performance analysis failed: {type(error).__name__}: {error}",
         ) from error

@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import TypedDict
 
 
@@ -5,6 +6,37 @@ class PromptProfileConfig(TypedDict):
     industry_group: str
     industry_prompt: str
     profile_prompt: str
+
+
+# Backend BusinessCategory enum 25개와 1:1로 비교하기 위한 기준 목록이다.
+# CHICKEN만 Python prompt profile 이름인 CHICKEN_PIZZA로 변환한다.
+BACKEND_CATEGORY_CODES: dict[str, str] = {
+    "CAFE": "I21201",
+    "BAKERY": "I21001",
+    "KOREAN_RESTAURANT": "I201",
+    "SNACK_FAST_FOOD": "I21007",
+    "CHICKEN": "I21006",
+    "CONVENIENCE_STORE": "G20405",
+    "SUPERMARKET": "G20404",
+    "FASHION_STORE": "G209",
+    "FLOWER_SHOP": "G21901",
+    "COSMETICS_STORE": "G21503",
+    "BEAUTY_SALON": "S20701",
+    "SKIN_CARE_SHOP": "S20702",
+    "NAIL_SHOP": "S20703",
+    "MASSAGE_SHOP": "S20802",
+    "LAUNDRY": "S20901",
+    "ACADEMY": "P10501",
+    "LANGUAGE_ACADEMY": "P10615",
+    "MUSIC_ACADEMY": "P10609",
+    "ART_ACADEMY": "P10611",
+    "COMPUTER_ACADEMY": "P10627",
+    "FITNESS_CENTER": "R10307",
+    "YOGA_PILATES": "P10603",
+    "MARTIAL_ARTS": "P10601",
+    "GOLF_PRACTICE": "R10311",
+    "BODY_CARE": "S20803",
+}
 
 
 PROFILE_CONFIGS: dict[str, PromptProfileConfig] = {
@@ -66,15 +98,15 @@ PROFILE_CONFIGS: dict[str, PromptProfileConfig] = {
         "industry_prompt": "diagnosis/industries/beauty.txt",
         "profile_prompt": "diagnosis/profiles/beauty/beauty_salon.txt",
     },
-    "NAIL_SHOP": {
-        "industry_group": "BEAUTY",
-        "industry_prompt": "diagnosis/industries/beauty.txt",
-        "profile_prompt": "diagnosis/profiles/beauty/nail_shop.txt",
-    },
     "SKIN_CARE_SHOP": {
         "industry_group": "BEAUTY",
         "industry_prompt": "diagnosis/industries/beauty.txt",
         "profile_prompt": "diagnosis/profiles/beauty/skin_care_shop.txt",
+    },
+    "NAIL_SHOP": {
+        "industry_group": "BEAUTY",
+        "industry_prompt": "diagnosis/industries/beauty.txt",
+        "profile_prompt": "diagnosis/profiles/beauty/nail_shop.txt",
     },
     "MASSAGE_SHOP": {
         "industry_group": "BEAUTY",
@@ -138,30 +170,58 @@ PROFILE_CONFIGS: dict[str, PromptProfileConfig] = {
         "industry_prompt": "diagnosis/industries/fitness.txt",
         "profile_prompt": "diagnosis/profiles/fitness/body_care.txt",
     },
-    # 기존 데이터 호환용
-    "RESTAURANT": {
-        "industry_group": "FOOD",
-        "industry_prompt": "diagnosis/industries/food.txt",
-        "profile_prompt": "diagnosis/profiles/food/restaurant.txt",
-    },
-    "GUESTHOUSE": {
-        "industry_group": "LODGING",
-        "industry_prompt": "diagnosis/industries/lodging.txt",
-        "profile_prompt": "diagnosis/profiles/lodging/guesthouse.txt",
-    },
 }
 
-CATEGORY_ALIASES = {
-    "HAIR_SALON": "BEAUTY_SALON",
+
+CATEGORY_ALIASES: dict[str, str] = {
+    # Backend enum name -> Python prompt profile
     "CHICKEN": "CHICKEN_PIZZA",
+    # BusinessCategory의 @JsonValue code가 직접 들어오는 경우도 같은 profile로 연결한다.
+    **{
+        code: ("CHICKEN_PIZZA" if name == "CHICKEN" else name)
+        for name, code in BACKEND_CATEGORY_CODES.items()
+    },
 }
 
 
 def resolve_category_prompt_config(category: str) -> tuple[str, PromptProfileConfig]:
-    profile_key = CATEGORY_ALIASES.get(category, category)
+    normalized = str(category).strip().upper()
+    profile_key = CATEGORY_ALIASES.get(normalized, normalized)
     config = PROFILE_CONFIGS.get(profile_key)
 
     if config is None:
         raise ValueError(f"지원하지 않는 사업장 업종입니다: {category}")
 
     return profile_key, config
+
+
+def validate_prompt_catalog(prompt_dir: Path) -> list[str]:
+    """Backend 25개 enum과 prompt 파일 구성을 정적으로 검증한다."""
+    errors: list[str] = []
+
+    if len(BACKEND_CATEGORY_CODES) != 25:
+        errors.append(f"Backend category count must be 25, but was {len(BACKEND_CATEGORY_CODES)}")
+
+    resolved_profiles: set[str] = set()
+    for backend_name, code in BACKEND_CATEGORY_CODES.items():
+        for incoming_value in (backend_name, code):
+            try:
+                profile_key, config = resolve_category_prompt_config(incoming_value)
+            except ValueError as error:
+                errors.append(str(error))
+                continue
+
+            resolved_profiles.add(profile_key)
+            for field_name in ("industry_prompt", "profile_prompt"):
+                relative_path = config[field_name]
+                if not (prompt_dir / relative_path).is_file():
+                    errors.append(
+                        f"{backend_name} {field_name} file is missing: {relative_path}"
+                    )
+
+    if len(resolved_profiles) != 25:
+        errors.append(
+            f"Resolved prompt profile count must be 25, but was {len(resolved_profiles)}"
+        )
+
+    return errors

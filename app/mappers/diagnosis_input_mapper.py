@@ -14,10 +14,10 @@ def build_java_like_input(request: PythonDiagnosisRequest, summary: dict[str, An
     )
 
     compacted = compact_diagnosis_input(
-        sales=request.sales,
-        expenses=request.expenses,
-        losses=request.losses,
-        products=request.products,
+        sales=[item.model_dump(mode="json") for item in request.sales],
+        expenses=[item.model_dump(mode="json") for item in request.expenses],
+        losses=[item.model_dump(mode="json") for item in request.losses],
+        products=[item.model_dump(mode="json") for item in request.products],
     )
 
     return {
@@ -32,6 +32,7 @@ def build_java_like_input(request: PythonDiagnosisRequest, summary: dict[str, An
             "business_name": request.business.businessName,
             "business_type": prompt_context["business_type"],
             "business_category": prompt_context["business_category"],
+            "backend_business_category": prompt_context["backend_business_category"],
             "industry_group": prompt_context["industry_group"],
             "operation_type": prompt_context.get("operation_type"),
             "raw_business_type": request.business.businessType,
