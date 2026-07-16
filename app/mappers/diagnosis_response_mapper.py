@@ -5,18 +5,6 @@ from typing import Any
 from app.clients.gemini_client import get_gemini_model
 from app.schemas import PythonDiagnosisRequest
 
-def score_from_overall_status(overall_status: str | None) -> int:
-    status = (overall_status or "").upper()
-
-    if status == "GOOD":
-        return 80
-    if status == "NEEDS_ATTENTION":
-        return 60
-    if status == "CRITICAL":
-        return 35
-
-    return 55
-
 def convert_daily_tasks_to_checklist(daily_tasks: list[dict[str, Any]]) -> str:
     checklist = []
 
@@ -43,6 +31,7 @@ def build_response_from_v6(
     normalized: dict[str, Any],
     raw_text: str,
     prompt_bundle: dict[str, Any],
+    score_result: dict[str, Any],
 ) -> dict[str, Any]:
     diagnosis_request = request.diagnosisRequest
 
@@ -55,8 +44,9 @@ def build_response_from_v6(
     plan_start_date = diagnosis_request.endDate
     plan_end_date = diagnosis_request.endDate + timedelta(days=28)
 
-    overall_status = diagnosis.get("overall_status")
-    score = score_from_overall_status(overall_status)
+    llm_overall_status = diagnosis.get("overall_status")
+    score = int(score_result["score"])
+    calculated_status = score_result["overallStatus"]
 
     plan_title = action_plan.get("plan_title") or "AI 실행계획"
     plan_goal = action_plan.get("plan_goal") or "진단 결과 기반 실행계획을 수행합니다."
@@ -117,6 +107,10 @@ def build_response_from_v6(
         "lossesMonthly": summary["lossesMonthly"],
         "profitEstimate": summary["profitEstimate"],
         "trackingMetrics": tracking_metrics,
+        "scoreVersion": score_result["version"],
+        "scoreStatus": calculated_status,
+        "scoreBreakdown": score_result["breakdown"],
+        "normalizedMonthly": score_result["normalizedMonthly"],
     }
 
     raw_json = {
@@ -125,6 +119,12 @@ def build_response_from_v6(
         "promptFiles": prompt_bundle.get("prompt_files"),
         "llmResponse": normalized,
         "rawText": raw_text,
+        "calculatedScore": {
+            "version": score_result["version"],
+            "score": score,
+            "overallStatus": calculated_status,
+            "llmOverallStatus": llm_overall_status,
+        },
     }
 
     return {
@@ -146,7 +146,7 @@ def build_response_from_v6(
             "score": score,
             "oneLine": selected_problem,
             "summary": diagnosis.get("summary") or "",
-            "scoreNote": f"overall_status={overall_status or 'UNKNOWN'} 기준으로 산정한 점수입니다.",
+            "scoreNote": score_result["scoreNote"],
             "checkNote": " / ".join(data_limitations[:2]) if data_limitations else "제공된 데이터 기준으로 생성된 진단입니다.",
         },
         "metricJson": metric_json,

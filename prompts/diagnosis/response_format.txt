@@ -7,6 +7,11 @@ All user-facing string values must be written in Korean.
 All strings must use double quotes.
 All object and array items must be separated by commas.
 
+Score consistency rules:
+- diagnosis.overall_status must exactly equal score_context.overall_status from the input.
+- Do not output a separate score field. The final numeric score is calculated and stored by Python.
+- Do not describe the score as an LLM estimate.
+
 The response must include these top-level keys:
 - diagnosis
 - action_plan

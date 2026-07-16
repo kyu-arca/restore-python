@@ -6,6 +6,7 @@ from app.clients.gemini_client import call_gemini_v6
 from app.mappers.diagnosis_input_mapper import build_java_like_input
 from app.mappers.diagnosis_response_mapper import build_response_from_v6
 from app.schemas import PythonDiagnosisRequest
+from app.services.diagnosis_score import calculate_diagnosis_score
 from app.services.diagnosis_summary import summarize_request
 from app.settings import LlmConfigurationError, validate_gemini_settings
 
@@ -31,7 +32,8 @@ def analyze_diagnosis_service(request: PythonDiagnosisRequest):
     )
 
     try:
-        java_like_input = build_java_like_input(request, summary)
+        score_result = calculate_diagnosis_score(request, summary)
+        java_like_input = build_java_like_input(request, summary, score_result)
         normalized, raw_text, prompt_bundle = call_gemini_v6(java_like_input)
 
         response = build_response_from_v6(
@@ -40,6 +42,7 @@ def analyze_diagnosis_service(request: PythonDiagnosisRequest):
             normalized=normalized,
             raw_text=raw_text,
             prompt_bundle=prompt_bundle,
+            score_result=score_result,
         )
         logger.info(
             "Diagnosis completed: diagnosisId=%s promptProfile=%s",

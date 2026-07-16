@@ -166,3 +166,28 @@ class PythonPerformanceResponse(StrictPayload):
     improvementFactors: list[str] = Field(default_factory=list)
     riskFactors: list[str] = Field(default_factory=list)
     metricInsights: list[PerformanceMetricInsight] = Field(default_factory=list)
+
+
+# Gemini structured-output 전용 schema입니다.
+#
+# PythonPerformanceResponse는 외부 응답을 엄격히 검증하기 위해
+# extra="forbid"를 사용합니다. 이 모델을 Gemini response_schema로 직접
+# 전달하면 Pydantic JSON Schema에 additionalProperties가 포함되어 일부
+# generateContent 조합에서 400 INVALID_ARGUMENT가 발생합니다.
+#
+# Gemini 요청에는 아래 호환 schema를 사용하고, 수신 후에는 기존
+# PythonPerformanceResponse로 다시 검증해 strict contract를 유지합니다.
+class GeminiPerformanceMetricInsight(BaseModel):
+    metricKey: str
+    summary: str
+    evidence: list[str] = Field(default_factory=list)
+    caution: str | None = None
+
+
+class GeminiPerformanceResponseSchema(BaseModel):
+    promptVersion: str = "performance-v1"
+    aiJudgement: str
+    aiSummary: str
+    improvementFactors: list[str] = Field(default_factory=list)
+    riskFactors: list[str] = Field(default_factory=list)
+    metricInsights: list[GeminiPerformanceMetricInsight] = Field(default_factory=list)

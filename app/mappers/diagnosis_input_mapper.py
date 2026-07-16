@@ -5,7 +5,11 @@ from app.schemas import PythonDiagnosisRequest
 from app.services.diagnosis_compactor import compact_diagnosis_input
 
 
-def build_java_like_input(request: PythonDiagnosisRequest, summary: dict[str, Any]) -> dict[str, Any]:
+def build_java_like_input(
+    request: PythonDiagnosisRequest,
+    summary: dict[str, Any],
+    score_result: dict[str, Any],
+) -> dict[str, Any]:
     diagnosis_request = request.diagnosisRequest
 
     prompt_context = resolve_prompt_context_from_business(
@@ -47,6 +51,15 @@ def build_java_like_input(request: PythonDiagnosisRequest, summary: dict[str, An
             "start_date": str(diagnosis_request.startDate),
             "end_date": str(diagnosis_request.endDate),
             "period_type": diagnosis_request.periodType,
+        },
+        "score_context": {
+            "score_version": score_result["version"],
+            "final_score": score_result["score"],
+            "overall_status": score_result["overallStatus"],
+            "score_note": score_result["scoreNote"],
+            "score_breakdown": score_result["breakdown"],
+            "normalized_monthly": score_result["normalizedMonthly"],
+            "instruction": "최종 점수와 상태는 Python 계산 결과입니다. LLM은 이를 재계산하거나 변경하지 말고 진단 설명과 실행계획의 근거로 사용합니다.",
         },
         "financial_summary": {
             # 기존 Python/Spring 변환 코드 호환용 필드

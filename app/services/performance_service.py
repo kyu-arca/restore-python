@@ -10,7 +10,11 @@ from app.clients.gemini_client import (
     get_gemini_model,
     parse_llm_json,
 )
-from app.schemas import PythonPerformanceRequest, PythonPerformanceResponse
+from app.schemas import (
+    GeminiPerformanceResponseSchema,
+    PythonPerformanceRequest,
+    PythonPerformanceResponse,
+)
 from app.settings import LlmConfigurationError, validate_gemini_settings
 
 logger = logging.getLogger(__name__)
@@ -57,7 +61,7 @@ def analyze_performance_service(request: PythonPerformanceRequest):
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
-                response_schema=PythonPerformanceResponse,
+                response_schema=GeminiPerformanceResponseSchema,
                 temperature=0.1,
                 max_output_tokens=8192,
             ),

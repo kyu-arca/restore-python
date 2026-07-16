@@ -17,6 +17,11 @@ Common reasoning rules:
 8. If product-component linkage is missing, do not attribute the component loss to a specific product.
 9. Treat custom/manual loss entries as lower-confidence than registered product/component loss.
 10. Return only the required JSON structure.
+11. score_context.final_score is calculated by Python from the actual ledger data and is the final diagnosis score.
+12. Do not recalculate, round, replace, or invent the final score.
+13. diagnosis.overall_status must exactly match score_context.overall_status.
+14. Use score_context.score_breakdown and score_context.normalized_monthly as evidence when writing the summary, findings, and problem candidates.
+15. A partial current month is already normalized by included calendar days. Do not compare its raw monthly total directly with a completed month.
 
 Problem selection rules:
 1. action_plan must select exactly one item from diagnosis.problem_candidates.
